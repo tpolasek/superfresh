@@ -1667,6 +1667,53 @@ function vi_cancel(): void {
 }
 registerHandler("vi_cancel", vi_cancel);
 
+// Arrow key support: PageUp/PageDown for operator-pending mode
+// (cancels the pending operator and navigates)
+function vi_op_page_up(): void {
+  switchMode("normal");
+  executeWithCount("page_up");
+}
+registerHandler("vi_op_page_up", vi_op_page_up);
+
+function vi_op_page_down(): void {
+  switchMode("normal");
+  executeWithCount("page_down");
+}
+registerHandler("vi_op_page_down", vi_op_page_down);
+
+// Page up/down for visual mode (extend selection by page)
+function vi_vis_page_up(): void {
+  executeWithCount("select_page_up");
+}
+registerHandler("vi_vis_page_up", vi_vis_page_up);
+
+function vi_vis_page_down(): void {
+  executeWithCount("select_page_down");
+}
+registerHandler("vi_vis_page_down", vi_vis_page_down);
+
+// Page up/down for visual-line mode (extend selection by page)
+function vi_vline_page_up(): void {
+  executeWithCount("select_page_up");
+}
+registerHandler("vi_vline_page_up", vi_vline_page_up);
+
+function vi_vline_page_down(): void {
+  executeWithCount("select_page_down");
+}
+registerHandler("vi_vline_page_down", vi_vline_page_down);
+
+// Page up/down for visual-block mode (extend selection by page)
+function vi_vblock_page_up(): void {
+  executeWithCount("select_page_up");
+}
+registerHandler("vi_vblock_page_up", vi_vblock_page_up);
+
+function vi_vblock_page_down(): void {
+  executeWithCount("select_page_down");
+}
+registerHandler("vi_vblock_page_down", vi_vblock_page_down);
+
 // ============================================================================
 // Mode Definitions
 // ============================================================================
@@ -1690,6 +1737,12 @@ editor.defineMode("vi-normal", [
   ["j", "vi_down"],
   ["k", "vi_up"],
   ["l", "vi_right"],
+  ["Left", "vi_left"],
+  ["Down", "vi_down"],
+  ["Up", "vi_up"],
+  ["Right", "vi_right"],
+  ["PageUp", "vi_page_up"],
+  ["PageDown", "vi_page_down"],
   ["w", "vi_word"],
   ["b", "vi_word_back"],
   ["e", "vi_word_end"],
@@ -1773,6 +1826,13 @@ editor.defineMode("vi-normal", [
 // Define vi-insert mode - only Escape is special, other keys insert text
 editor.defineMode("vi-insert", [
   ["Escape", "vi_escape"],
+  // Arrow keys for navigation in insert mode
+  ["Up", "move_up"],
+  ["Down", "move_down"],
+  ["Left", "move_left"],
+  ["Right", "move_right"],
+  ["PageUp", "move_page_up"],
+  ["PageDown", "move_page_down"],
   // Pass through to standard editor shortcuts
   ["C-p", "command_palette"],
   ["C-q", "quit"],
@@ -1802,6 +1862,12 @@ editor.defineMode("vi-operator-pending", [
   ["j", "vi_op_down"],
   ["k", "vi_op_up"],
   ["l", "vi_op_right"],
+  ["Left", "vi_op_left"],
+  ["Down", "vi_op_down"],
+  ["Up", "vi_op_up"],
+  ["Right", "vi_op_right"],
+  ["PageUp", "vi_op_page_up"],
+  ["PageDown", "vi_op_page_down"],
   ["w", "vi_op_word"],
   ["b", "vi_op_word_back"],
   ["e", "vi_op_word_end"],
@@ -1869,6 +1935,12 @@ editor.defineMode("vi-visual", [
   ["j", "vi_vis_down"],
   ["k", "vi_vis_up"],
   ["l", "vi_vis_right"],
+  ["Left", "vi_vis_left"],
+  ["Down", "vi_vis_down"],
+  ["Up", "vi_vis_up"],
+  ["Right", "vi_vis_right"],
+  ["PageUp", "vi_vis_page_up"],
+  ["PageDown", "vi_vis_page_down"],
   ["w", "vi_vis_word"],
   ["b", "vi_vis_word_back"],
   ["e", "vi_vis_word_end"],
@@ -1913,6 +1985,10 @@ editor.defineMode("vi-visual-line", [
   // Line motions (extend selection by lines)
   ["j", "vi_vline_down"],
   ["k", "vi_vline_up"],
+  ["Down", "vi_vline_down"],
+  ["Up", "vi_vline_up"],
+  ["PageUp", "vi_vline_page_up"],
+  ["PageDown", "vi_vline_page_down"],
   ["g g", "vi_vis_doc_start"],
   ["G", "vi_vis_doc_end"],
 
@@ -1955,6 +2031,12 @@ editor.defineMode("vi-visual-block", [
   ["j", "vi_vblock_down"],
   ["k", "vi_vblock_up"],
   ["l", "vi_vblock_right"],
+  ["Left", "vi_vblock_left"],
+  ["Down", "vi_vblock_down"],
+  ["Up", "vi_vblock_up"],
+  ["Right", "vi_vblock_right"],
+  ["PageUp", "vi_vblock_page_up"],
+  ["PageDown", "vi_vblock_page_down"],
   ["$", "vi_vblock_line_end"],
   ["^", "vi_vblock_line_start"],
 
@@ -2953,5 +3035,13 @@ const autoStart = editor.defineConfigBoolean("autoStart", {
 if (autoStart) {
   enableVi();
 }
+
+// Auto-enable vi mode when the first buffer is activated (document opened)
+editor.on("buffer_activated", (_args) => {
+  if (!viModeEnabled) {
+    enableVi();
+  }
+  return false; // Don't consume the event
+});
 
 registerHandler("vi_to_brace", vi_to_brace);
