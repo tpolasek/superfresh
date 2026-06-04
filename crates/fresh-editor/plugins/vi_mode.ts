@@ -1809,7 +1809,7 @@ editor.defineMode("vi-normal", [
   // Visual mode
   ["v", "vi_visual_char"],
   ["V", "vi_visual_line"],
-  ["C-v", "vi_visual_block"],
+  // Note: C-v is mapped to paste (below) instead of visual-block mode
 
   // Other
   ["J", "vi_join"],
@@ -1821,6 +1821,12 @@ editor.defineMode("vi-normal", [
   // Pass through to standard editor shortcuts
   ["C-p", "command_palette"],
   ["C-q", "quit"],
+  ["C-c", "copy"],
+  ["C-x", "cut"],
+  ["C-v", "paste"],
+  ["D-c", "copy"],
+  ["D-x", "cut"],
+  ["D-v", "paste"],
 ], true); // read_only = true to prevent character insertion
 
 // Define vi-insert mode - only Escape is special, other keys insert text
@@ -1833,6 +1839,13 @@ editor.defineMode("vi-insert", [
   ["Right", "move_right"],
   ["PageUp", "move_page_up"],
   ["PageDown", "move_page_down"],
+  // Clipboard (Ctrl for terminals, Cmd/Super for macOS GUI)
+  ["C-c", "copy"],
+  ["C-x", "cut"],
+  ["C-v", "paste"],
+  ["D-c", "copy"],
+  ["D-x", "cut"],
+  ["D-v", "paste"],
   // Pass through to standard editor shortcuts
   ["C-p", "command_palette"],
   ["C-q", "quit"],
@@ -1887,6 +1900,13 @@ editor.defineMode("vi-operator-pending", [
 
   // Cancel
   ["Escape", "vi_cancel"],
+  // Clipboard (Ctrl for terminals, Cmd/Super for macOS GUI)
+  ["C-c", "copy"],
+  ["C-x", "cut"],
+  ["C-v", "paste"],
+  ["D-c", "copy"],
+  ["D-x", "cut"],
+  ["D-v", "paste"],
 ], true);
 
 // Define vi-text-object mode (waiting for object type: w, ", (, etc.)
@@ -1914,6 +1934,13 @@ editor.defineMode("vi-text-object", [
 
   // Cancel
   ["Escape", "vi_to_cancel"],
+  // Clipboard (Ctrl for terminals, Cmd/Super for macOS GUI)
+  ["C-c", "copy"],
+  ["C-x", "cut"],
+  ["C-v", "paste"],
+  ["D-c", "copy"],
+  ["D-x", "cut"],
+  ["D-v", "paste"],
 ], true);
 
 // Define vi-visual mode (character-wise)
@@ -1951,7 +1978,7 @@ editor.defineMode("vi-visual", [
 
   // Switch visual sub-modes
   ["V", "vi_visual_toggle_line"],
-  ["C-v", "vi_visual_block"],  // Switch to block mode
+  // Note: C-v remapped to paste below (overrides visual-block switch)
 
   // Operators
   ["d", "vi_vis_delete"],
@@ -1967,6 +1994,13 @@ editor.defineMode("vi-visual", [
   // Pass through to standard editor shortcuts
   ["C-p", "command_palette"],
   ["C-q", "quit"],
+  // Clipboard (Ctrl for terminals, Cmd/Super for macOS GUI)
+  ["C-c", "copy"],
+  ["C-x", "cut"],
+  ["C-v", "paste"],
+  ["D-c", "copy"],
+  ["D-x", "cut"],
+  ["D-v", "paste"],
 ], true);
 
 // Define vi-visual-line mode (line-wise)
@@ -1994,7 +2028,7 @@ editor.defineMode("vi-visual-line", [
 
   // Switch visual sub-modes
   ["v", "vi_visual_toggle_line"],
-  ["C-v", "vi_visual_block"],  // Switch to block mode
+  // Note: C-v remapped to paste below (overrides visual-block switch)
 
   // Operators
   ["d", "vi_vis_delete"],
@@ -2010,6 +2044,13 @@ editor.defineMode("vi-visual-line", [
   // Pass through to standard editor shortcuts
   ["C-p", "command_palette"],
   ["C-q", "quit"],
+  // Clipboard (Ctrl for terminals, Cmd/Super for macOS GUI)
+  ["C-c", "copy"],
+  ["C-x", "cut"],
+  ["C-v", "paste"],
+  ["D-c", "copy"],
+  ["D-x", "cut"],
+  ["D-v", "paste"],
 ], true);
 
 // Define vi-visual-block mode (column/block selection)
@@ -2053,11 +2094,18 @@ editor.defineMode("vi-visual-block", [
 
   // Exit
   ["Escape", "vi_vblock_escape"],
-  ["C-v", "vi_vblock_escape"], // Ctrl-v again exits visual-block mode
+  // Note: C-v remapped to paste (overrides exit; use Escape to exit)
 
   // Pass through to standard editor shortcuts
   ["C-p", "command_palette"],
   ["C-q", "quit"],
+  // Clipboard (Ctrl for terminals, Cmd/Super for macOS GUI)
+  ["C-c", "copy"],
+  ["C-x", "cut"],
+  ["C-v", "paste"],
+  ["D-c", "copy"],
+  ["D-x", "cut"],
+  ["D-v", "paste"],
 ], true);
 
 // ============================================================================

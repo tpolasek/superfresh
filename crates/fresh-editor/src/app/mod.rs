@@ -1525,6 +1525,10 @@ fn parse_key_string(key_str: &str) -> Option<(KeyCode, KeyModifiers)> {
         } else if remaining.starts_with("M-") {
             modifiers |= KeyModifiers::ALT;
             remaining = &remaining[2..];
+        } else if remaining.starts_with("D-") {
+            // D- = Super/Cmd key (for Cmd+C/X/V copy/cut/paste on macOS)
+            modifiers |= KeyModifiers::SUPER;
+            remaining = &remaining[2..];
         } else if remaining.starts_with("S-") {
             modifiers |= KeyModifiers::SHIFT;
             remaining = &remaining[2..];
