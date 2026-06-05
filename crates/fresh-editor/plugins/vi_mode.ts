@@ -1743,6 +1743,8 @@ editor.defineMode("vi-normal", [
   ["Right", "vi_right"],
   ["PageUp", "vi_page_up"],
   ["PageDown", "vi_page_down"],
+  ["Home", "vi_doc_start"],
+  ["End", "vi_doc_end"],
   ["w", "vi_word"],
   ["b", "vi_word_back"],
   ["e", "vi_word_end"],
@@ -1756,6 +1758,7 @@ editor.defineMode("vi-normal", [
   ["C-u", "vi_half_page_up"],
   ["%", "vi_matching_bracket"],
   ["z z", "vi_center_cursor"],
+  ["C-g", "goto_line"],
 
   // Search
   ["/", "vi_search_forward"],
@@ -1839,6 +1842,8 @@ editor.defineMode("vi-insert", [
   ["Right", "move_right"],
   ["PageUp", "move_page_up"],
   ["PageDown", "move_page_down"],
+  ["Home", "move_document_start"],
+  ["End", "move_document_end"],
   // Clipboard (Ctrl for terminals, Cmd/Super for macOS GUI)
   ["C-c", "copy"],
   ["C-x", "cut"],
@@ -1881,6 +1886,8 @@ editor.defineMode("vi-operator-pending", [
   ["Right", "vi_op_right"],
   ["PageUp", "vi_op_page_up"],
   ["PageDown", "vi_op_page_down"],
+  ["Home", "vi_op_doc_start"],
+  ["End", "vi_op_doc_end"],
   ["w", "vi_op_word"],
   ["b", "vi_op_word_back"],
   ["e", "vi_op_word_end"],
@@ -1968,6 +1975,8 @@ editor.defineMode("vi-visual", [
   ["Right", "vi_vis_right"],
   ["PageUp", "vi_vis_page_up"],
   ["PageDown", "vi_vis_page_down"],
+  ["Home", "select_document_start"],
+  ["End", "select_document_end"],
   ["w", "vi_vis_word"],
   ["b", "vi_vis_word_back"],
   ["e", "vi_vis_word_end"],
@@ -2023,6 +2032,8 @@ editor.defineMode("vi-visual-line", [
   ["Up", "vi_vline_up"],
   ["PageUp", "vi_vline_page_up"],
   ["PageDown", "vi_vline_page_down"],
+  ["Home", "select_document_start"],
+  ["End", "select_document_end"],
   ["g g", "vi_vis_doc_start"],
   ["G", "vi_vis_doc_end"],
 
@@ -2078,6 +2089,8 @@ editor.defineMode("vi-visual-block", [
   ["Right", "vi_vblock_right"],
   ["PageUp", "vi_vblock_page_up"],
   ["PageDown", "vi_vblock_page_down"],
+  ["Home", "vi_vblock_line_start"],
+  ["End", "vi_vblock_line_end"],
   ["$", "vi_vblock_line_end"],
   ["^", "vi_vblock_line_start"],
 
