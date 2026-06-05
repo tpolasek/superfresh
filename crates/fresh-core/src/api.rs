@@ -2187,6 +2187,13 @@ pub enum PluginCommand {
         value: String,
     },
 
+    /// Override the status bar background color (e.g. to indicate vim insert mode).
+    /// Pass `None` to clear the override and restore the theme default.
+    SetStatusBarStyle {
+        fg: Option<[u8; 3]>,
+        bg: Option<[u8; 3]>,
+    },
+
     /// Unregister a command by name
     UnregisterCommand { name: String },
 
@@ -4935,6 +4942,15 @@ impl PluginApi {
     /// Set the status message
     pub fn set_status(&self, message: String) -> Result<(), String> {
         self.send_command(PluginCommand::SetStatus { message })
+    }
+
+    /// Override the status bar colors (fg/bg as [R, G, B]). Pass None to reset.
+    pub fn set_status_bar_style(
+        &self,
+        fg: Option<[u8; 3]>,
+        bg: Option<[u8; 3]>,
+    ) -> Result<(), String> {
+        self.send_command(PluginCommand::SetStatusBarStyle { fg, bg })
     }
 
     /// Open a file at a specific line and column (1-indexed)

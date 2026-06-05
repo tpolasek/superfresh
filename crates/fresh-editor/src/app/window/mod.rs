@@ -57,6 +57,13 @@ use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::Arc;
 
+/// Plugin override for status bar colors.
+#[derive(Debug, Clone)]
+pub struct StatusBarStyleOverride {
+    pub fg: Option<[u8; 3]>,
+    pub bg: Option<[u8; 3]>,
+}
+
 /// A project-rooted unit of editor state.
 ///
 /// After Step 0b every per-subsystem field listed below is owned
@@ -143,6 +150,9 @@ pub struct Window {
     /// Plugin-provided status message (displayed alongside the core
     /// status, also per-window).
     pub plugin_status_message: Option<String>,
+
+    /// Plugin override for status bar colors (e.g. vim insert mode indicator).
+    pub status_bar_style_override: Option<StatusBarStyleOverride>,
 
     /// Active prompt (minibuffer) for this window. Each window can
     /// have its own prompt mid-flight; switching windows preserves
@@ -1673,6 +1683,7 @@ impl Window {
             event_logs: HashMap::new(),
             status_message: None,
             plugin_status_message: None,
+            status_bar_style_override: None,
             prompt: None,
             bridge,
             next_lsp_request_id: 0,

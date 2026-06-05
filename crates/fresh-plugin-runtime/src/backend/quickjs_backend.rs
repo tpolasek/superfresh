@@ -994,6 +994,26 @@ fn check_range<'js>(
 // Internal helpers used by the macro-processed `impl JsEditorApi` below.
 // Kept in a plain impl block so they don't get exported as JS methods.
 impl JsEditorApi {
+    /// Parse a JS value into an optional [R, G, B] color.
+    /// Accepts: null, undefined → None; [r, g, b] array → Some([r, g, b]).
+    fn parse_color_value<'js>(
+        ctx: &rquickjs::Ctx<'js>,
+        value: &rquickjs::Value<'js>,
+    ) -> rquickjs::Result<Option<[u8; 3]>> {
+        if value.is_null() || value.is_undefined() {
+            return Ok(None);
+        }
+        let arr: Vec<u8> = rquickjs::convert::FromJs::from_js(
+            ctx,
+            value.clone(),
+        )?;
+        if arr.len() == 3 {
+            Ok(Some([arr[0], arr[1], arr[2]]))
+        } else {
+            Ok(None)
+        }
+    }
+
     /// Send an AddPluginConfigField command to the host.
     fn send_field_registration(&self, field_name: &str, field_schema: serde_json::Value) {
         let _ = self
@@ -1162,6 +1182,21 @@ impl JsEditorApi {
         let _ = self
             .command_sender
             .send(PluginCommand::SetStatus { message: msg });
+    }
+
+    /// Override status bar colors. Pass null/undefined to reset.
+    pub fn set_status_bar_style<'js>(
+        &self,
+        ctx: rquickjs::Ctx<'js>,
+        fg: rquickjs::Value<'js>,
+        bg: rquickjs::Value<'js>,
+    ) -> rquickjs::Result<()> {
+        let fg = Self::parse_color_value(&ctx, &fg)?;
+        let bg = Self::parse_color_value(&ctx, &bg)?;
+        let _ = self
+            .command_sender
+            .send(PluginCommand::SetStatusBarStyle { fg, bg });
+        Ok(())
     }
 
     // === Clipboard ===

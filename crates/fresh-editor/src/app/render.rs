@@ -900,6 +900,7 @@ impl Editor {
         let status_message = self.active_window().status_message.clone();
         let plugin_status_message = self.active_window().plugin_status_message.clone();
         let prompt = self.active_window().prompt.clone();
+        let status_bar_style_override = self.active_window().status_bar_style_override.clone();
         // Compute a simple buffer-aware LSP indicator.
         // Compose the LSP status-bar segment for the active buffer. This
         // runs every render — the editor has no precomputed LSP-status
@@ -1060,6 +1061,7 @@ impl Editor {
                         // ctx but doesn't run `render_status`.
                         remote_indicator_on_bar: false,
                         dynamic_status_bar_elements: dynamic_status_bar_elements.clone(),
+                        style_override: status_bar_style_override.as_ref(),
                     };
                     StatusBarRenderer::render_status_bar(
                         frame,

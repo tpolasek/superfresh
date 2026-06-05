@@ -10,7 +10,7 @@ use crate::state::EditorState;
 use crate::view::prompt::Prompt;
 use chrono::Timelike;
 use ratatui::layout::Rect;
-use ratatui::style::{Modifier, Style};
+use ratatui::style::{Color, Modifier, Style};
 use ratatui::text::{Line, Span};
 use ratatui::widgets::Paragraph;
 use ratatui::Frame;
@@ -247,6 +247,8 @@ pub struct StatusBarContext<'a> {
     /// Key: "plugin_name:token_name", Value: current value to render.
     /// Populated by `render.rs` before rendering.
     pub dynamic_status_bar_elements: HashMap<String, String>,
+    /// Plugin-supplied override for status bar fg/bg colors.
+    pub style_override: Option<&'a crate::app::window::StatusBarStyleOverride>,
 }
 
 /// Layout information returned from status bar rendering for mouse click detection
@@ -1087,6 +1089,20 @@ impl StatusBarRenderer {
         }
     }
 
+    /// Resolve the effective status bar fg/bg, applying a plugin override if present.
+    fn resolve_override_colors(
+        theme: &crate::view::theme::Theme,
+        style_override: Option<&crate::app::window::StatusBarStyleOverride>,
+    ) -> (Color, Color) {
+        if let Some(ov) = style_override {
+            let fg = ov.fg.map(|[r, g, b]| Color::Rgb(r, g, b)).unwrap_or(theme.status_bar_fg);
+            let bg = ov.bg.map(|[r, g, b]| Color::Rgb(r, g, b)).unwrap_or(theme.status_bar_bg);
+            (fg, bg)
+        } else {
+            (theme.status_bar_fg, theme.status_bar_bg)
+        }
+    }
+
     /// Get the style for a rendered element based on its kind, theme, and hover state.
     fn element_style(
         kind: ElementKind,
@@ -1094,11 +1110,13 @@ impl StatusBarRenderer {
         hover: StatusBarHover,
         _warning_level: WarningLevel,
         lsp_state: LspIndicatorState,
+        style_override: Option<&crate::app::window::StatusBarStyleOverride>,
     ) -> Style {
+        let (base_fg, base_bg) = Self::resolve_override_colors(theme, style_override);
         match kind {
             ElementKind::Normal | ElementKind::Messages | ElementKind::Clock => Style::default()
-                .fg(theme.status_bar_fg)
-                .bg(theme.status_bar_bg),
+                .fg(base_fg)
+                .bg(base_bg),
             ElementKind::RemoteDisconnected => Style::default()
                 .fg(theme.status_error_indicator_fg)
                 .bg(theme.status_error_indicator_bg),
@@ -1107,7 +1125,7 @@ impl StatusBarRenderer {
                 let (fg, bg) = if is_hovering {
                     (theme.menu_hover_fg, theme.menu_hover_bg)
                 } else {
-                    (theme.status_bar_fg, theme.status_bar_bg)
+                    (base_fg, base_bg)
                 };
                 let mut style = Style::default().fg(fg).bg(bg);
                 if is_hovering {
@@ -1120,7 +1138,7 @@ impl StatusBarRenderer {
                 let (fg, bg) = if is_hovering {
                     (theme.menu_hover_fg, theme.menu_hover_bg)
                 } else {
-                    (theme.status_bar_fg, theme.status_bar_bg)
+                    (base_fg, base_bg)
                 };
                 let mut style = Style::default().fg(fg).bg(bg);
                 if is_hovering {
@@ -1133,7 +1151,7 @@ impl StatusBarRenderer {
                 let (fg, bg) = if is_hovering {
                     (theme.menu_hover_fg, theme.menu_hover_bg)
                 } else {
-                    (theme.status_bar_fg, theme.status_bar_bg)
+                    (base_fg, base_bg)
                 };
                 let mut style = Style::default().fg(fg).bg(bg);
                 if is_hovering {
@@ -1162,8 +1180,8 @@ impl StatusBarRenderer {
                         theme.status_lsp_actionable_bg,
                     ),
                     LspIndicatorState::On => (theme.status_lsp_on_fg, theme.status_lsp_on_bg),
-                    LspIndicatorState::OffDismissed => (theme.status_bar_fg, theme.status_bar_bg),
-                    LspIndicatorState::None => (theme.status_bar_fg, theme.status_bar_bg),
+                    LspIndicatorState::OffDismissed => (base_fg, base_bg),
+                    LspIndicatorState::None => (base_fg, base_bg),
                 };
                 let mut style = Style::default().fg(fg).bg(bg);
                 // Always underline on hover — the indicator is clickable
@@ -1205,8 +1223,8 @@ impl StatusBarRenderer {
                 .fg(theme.status_palette_fg)
                 .bg(theme.status_palette_bg),
             ElementKind::Custom => Style::default()
-                .fg(theme.status_bar_fg)
-                .bg(theme.status_bar_bg),
+                .fg(base_fg)
+                .bg(base_bg),
             ElementKind::RemoteIndicator(state) => {
                 let is_hovering = hover == StatusBarHover::RemoteIndicator;
                 let (fg, bg) = match state {
@@ -1226,7 +1244,7 @@ impl StatusBarRenderer {
                         theme.status_error_indicator_bg,
                     ),
                     // Local: neutral status-bar palette.
-                    RemoteIndicatorState::Local => (theme.status_bar_fg, theme.status_bar_bg),
+                    RemoteIndicatorState::Local => (base_fg, base_bg),
                 };
                 let mut style = Style::default().fg(fg).bg(bg);
                 if is_hovering {
@@ -1271,10 +1289,10 @@ impl StatusBarRenderer {
         hover: StatusBarHover,
         warning_level: WarningLevel,
         lsp_state: LspIndicatorState,
+        style_override: Option<&crate::app::window::StatusBarStyleOverride>,
     ) -> (Vec<Span<'static>>, usize) {
-        let base_style = Style::default()
-            .fg(theme.status_bar_fg)
-            .bg(theme.status_bar_bg);
+        let (base_fg, base_bg) = Self::resolve_override_colors(theme, style_override);
+        let base_style = Style::default().fg(base_fg).bg(base_bg);
         let width = str_width(&rendered.text);
 
         if rendered.kind == ElementKind::RemoteDisconnected && rendered.text.starts_with(SSH_PREFIX)
@@ -1300,7 +1318,7 @@ impl StatusBarRenderer {
             );
         }
 
-        let style = Self::element_style(rendered.kind, theme, hover, warning_level, lsp_state);
+        let style = Self::element_style(rendered.kind, theme, hover, warning_level, lsp_state, style_override);
         let spans = if rendered.kind == ElementKind::Clock {
             // "HH:MM" — blink the colon via terminal hardware (SGR 5)
             vec![
@@ -1334,7 +1352,7 @@ impl StatusBarRenderer {
             .map(|r| {
                 let kind = r.kind;
                 let (spans, width) =
-                    Self::element_spans(&r, theme, hover, warning_level, lsp_state);
+                    Self::element_spans(&r, theme, hover, warning_level, lsp_state, ctx.style_override);
                 (spans, width, kind)
             })
             .collect()
@@ -1348,9 +1366,8 @@ impl StatusBarRenderer {
         config: &StatusBarConfig,
     ) -> StatusBarLayout {
         let mut layout = StatusBarLayout::default();
-        let base_style = Style::default()
-            .fg(ctx.theme.status_bar_fg)
-            .bg(ctx.theme.status_bar_bg);
+        let (base_fg, base_bg) = Self::resolve_override_colors(ctx.theme, ctx.style_override);
+        let base_style = Style::default().fg(base_fg).bg(base_bg);
         let available_width = area.width as usize;
 
         if available_width == 0 || area.height == 0 {
@@ -1452,6 +1469,7 @@ impl StatusBarRenderer {
                     ctx.hover,
                     ctx.warning_level,
                     ctx.lsp_indicator_state,
+                    ctx.style_override,
                 );
                 spans.push(Span::styled(truncated, overflow_style));
                 used_left += truncated_width;
@@ -2050,6 +2068,7 @@ mod tests {
             StatusBarHover::None,
             WarningLevel::None,
             LspIndicatorState::None,
+            None,
         );
         assert_eq!(palette_style.fg, Some(theme.status_palette_fg));
         assert_eq!(palette_style.bg, Some(theme.status_palette_bg));
@@ -2060,6 +2079,7 @@ mod tests {
             StatusBarHover::None,
             WarningLevel::None,
             LspIndicatorState::On,
+            None,
         );
         assert_eq!(lsp_on_style.fg, Some(theme.status_lsp_on_fg));
         assert_eq!(lsp_on_style.bg, Some(theme.status_lsp_on_bg));
@@ -2072,6 +2092,7 @@ mod tests {
             StatusBarHover::None,
             WarningLevel::None,
             LspIndicatorState::Off,
+            None,
         );
         assert_eq!(lsp_off_style.fg, Some(theme.status_lsp_actionable_fg));
         assert_eq!(lsp_off_style.bg, Some(theme.status_lsp_actionable_bg));
@@ -2082,6 +2103,7 @@ mod tests {
             StatusBarHover::None,
             WarningLevel::None,
             LspIndicatorState::Error,
+            None,
         );
         assert_eq!(lsp_error_style.fg, Some(theme.diagnostic_error_fg));
         assert_eq!(lsp_error_style.bg, Some(theme.diagnostic_error_bg));

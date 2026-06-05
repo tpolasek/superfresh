@@ -1892,6 +1892,19 @@ impl Editor {
         }
     }
 
+    /// Handle SetStatusBarStyle command
+    pub(super) fn handle_set_status_bar_style(
+        &mut self,
+        fg: Option<[u8; 3]>,
+        bg: Option<[u8; 3]>,
+    ) {
+        self.active_window_mut().status_bar_style_override = if fg.is_some() || bg.is_some() {
+            Some(crate::app::window::StatusBarStyleOverride { fg, bg })
+        } else {
+            None
+        };
+    }
+
     /// Handle StartPrompt command
     pub(super) fn handle_start_prompt(
         &mut self,

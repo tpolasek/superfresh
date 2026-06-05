@@ -1687,6 +1687,8 @@ interface EditorAPI {
 	warn(msg: string): void;
 	error(msg: string): void;
 	setStatus(msg: string): void;
+	/** Override status bar colors. Pass null to reset to theme default. */
+	setStatusBarStyle(fg: [number, number, number] | null, bg: [number, number, number] | null): void;
 	copyToClipboard(text: string): void;
 	setClipboard(text: string): void;
 	/**

@@ -617,6 +617,9 @@ impl Editor {
             PluginCommand::SetStatus { message } => {
                 self.handle_set_status(message);
             }
+            PluginCommand::SetStatusBarStyle { fg, bg } => {
+                self.handle_set_status_bar_style(fg, bg);
+            }
             PluginCommand::ApplyTheme { theme_name } => {
                 self.apply_theme(&theme_name);
             }

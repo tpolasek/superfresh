@@ -145,6 +145,13 @@ function switchMode(newMode: ViMode): void {
   // vi-insert has read_only=false so normal typing works, but Escape is bound
   editor.setEditorMode(`vi-${newMode}`);
   editor.setStatus(getModeIndicator(newMode));
+
+  // Deep red status bar in insert mode, clear override otherwise
+  if (newMode === "insert") {
+    editor.setStatusBarStyle([30, 15, 15], [140, 35, 35]);
+  } else {
+    editor.setStatusBarStyle(null, null);
+  }
 }
 
 // Capture text inserted during insert mode for '.' repeat
@@ -3043,6 +3050,7 @@ function disableVi(): void {
   if (!viModeEnabled) return;
   viModeEnabled = false;
   editor.setEditorMode(null);
+  editor.setStatusBarStyle(null, null);
   state.mode = "normal";
   state.pendingOperator = null;
   editor.setStatus(editor.t("status.disabled"));
