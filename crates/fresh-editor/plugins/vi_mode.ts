@@ -446,12 +446,12 @@ function vi_doc_end() : void {
 registerHandler("vi_doc_end", vi_doc_end);
 
 function vi_page_down() : void {
-  executeWithCount("page_down");
+  executeWithCount("move_page_down");
 }
 registerHandler("vi_page_down", vi_page_down);
 
 function vi_page_up() : void {
-  executeWithCount("page_up");
+  executeWithCount("move_page_up");
 }
 registerHandler("vi_page_up", vi_page_up);
 
@@ -1671,13 +1671,13 @@ registerHandler("vi_cancel", vi_cancel);
 // (cancels the pending operator and navigates)
 function vi_op_page_up(): void {
   switchMode("normal");
-  executeWithCount("page_up");
+  executeWithCount("move_page_up");
 }
 registerHandler("vi_op_page_up", vi_op_page_up);
 
 function vi_op_page_down(): void {
   switchMode("normal");
-  executeWithCount("page_down");
+  executeWithCount("move_page_down");
 }
 registerHandler("vi_op_page_down", vi_op_page_down);
 
@@ -2125,8 +2125,8 @@ const navCommands = [
   ["vi_line_end", "move_line_end"],
   ["vi_doc_start", "move_doc_start"],
   ["vi_doc_end", "move_doc_end"],
-  ["vi_page_down", "page_down"],
-  ["vi_page_up", "page_up"],
+  ["vi_page_down", "move_page_down"],
+  ["vi_page_up", "move_page_up"],
   ["vi_half_page_down", "half_page_down"],
   ["vi_half_page_up", "half_page_up"],
   ["vi_center_cursor", "center_cursor"],
