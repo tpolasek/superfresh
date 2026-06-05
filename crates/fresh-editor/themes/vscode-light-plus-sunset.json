@@ -1,0 +1,388 @@
+{
+  "name": "vscode-light-plus-sunset",
+  "editor": {
+    "bg": [
+      255,
+      248,
+      220
+    ],
+    "fg": [
+      0,
+      0,
+      0
+    ],
+    "cursor": [
+      0,
+      0,
+      0
+    ],
+    "selection_bg": [
+      173,
+      214,
+      255
+    ],
+    "current_line_bg": [
+      250,
+      242,
+      210
+    ],
+    "line_number_fg": [
+      35,
+      120,
+      147
+    ],
+    "line_number_bg": [
+      255,
+      248,
+      220
+    ],
+    "whitespace_indicator_fg": [
+      0,
+      0,
+      0
+    ],
+    "bracket_match_fg": [
+      0,
+      100,
+      0
+    ],
+    "bracket_rainbow_1": [
+      121,
+      94,
+      38
+    ],
+    "bracket_rainbow_2": [
+      38,
+      127,
+      153
+    ],
+    "bracket_rainbow_3": [
+      0,
+      0,
+      255
+    ],
+    "bracket_rainbow_4": [
+      163,
+      21,
+      21
+    ],
+    "bracket_rainbow_5": [
+      0,
+      16,
+      128
+    ],
+    "bracket_rainbow_6": [
+      229,
+      0,
+      0
+    ]
+  },
+  "ui": {
+    "tab_active_fg": [
+      0,
+      0,
+      0
+    ],
+    "tab_active_bg": [
+      255,
+      248,
+      220
+    ],
+    "tab_inactive_fg": [
+      97,
+      97,
+      97
+    ],
+    "tab_inactive_bg": [
+      243,
+      243,
+      243
+    ],
+    "tab_separator_bg": [
+      221,
+      221,
+      221
+    ],
+    "status_bar_fg": [
+      97,
+      97,
+      97
+    ],
+    "status_bar_bg": [
+      243,
+      243,
+      243
+    ],
+    "status_palette_fg": [
+      255,
+      255,
+      255
+    ],
+    "status_palette_bg": [
+      0,
+      0,
+      255
+    ],
+    "prompt_fg": [
+      0,
+      0,
+      0
+    ],
+    "prompt_bg": [
+      250,
+      243,
+      215
+    ],
+    "prompt_selection_fg": [
+      0,
+      0,
+      0
+    ],
+    "prompt_selection_bg": [
+      173,
+      214,
+      255
+    ],
+    "popup_border_fg": [
+      221,
+      221,
+      221
+    ],
+    "popup_bg": [
+      255,
+      248,
+      220
+    ],
+    "popup_selection_bg": [
+      173,
+      214,
+      255
+    ],
+    "popup_selection_fg": [
+      0,
+      0,
+      0
+    ],
+    "popup_text_fg": [
+      0,
+      0,
+      0
+    ],
+    "text_input_selection_bg": [
+      173,
+      214,
+      255
+    ],
+    "menu_fg": [
+      97,
+      97,
+      97
+    ],
+    "menu_highlight_bg": [
+      173,
+      214,
+      255
+    ],
+    "menu_highlight_fg": [
+      0,
+      0,
+      0
+    ],
+    "menu_hover_bg": [
+      245,
+      238,
+      210
+    ],
+    "menu_hover_fg": [
+      0,
+      0,
+      0
+    ],
+    "suggestion_bg": [
+      255,
+      248,
+      220
+    ],
+    "suggestion_selected_bg": [
+      173,
+      214,
+      255
+    ],
+    "help_bg": [
+      255,
+      248,
+      220
+    ],
+    "help_fg": [
+      97,
+      97,
+      97
+    ],
+    "help_key_fg": [
+      0,
+      0,
+      255
+    ],
+    "help_separator_fg": [
+      221,
+      221,
+      221
+    ],
+    "help_indicator_fg": [
+      163,
+      21,
+      21
+    ],
+    "help_indicator_bg": [
+      255,
+      255,
+      255
+    ],
+    "split_separator_fg": [
+      221,
+      221,
+      221
+    ],
+    "scrollbar_track_fg": [
+      243,
+      243,
+      243
+    ],
+    "scrollbar_thumb_fg": [
+      193,
+      193,
+      193
+    ],
+    "scrollbar_track_hover_fg": [
+      221,
+      221,
+      221
+    ],
+    "scrollbar_thumb_hover_fg": [
+      146,
+      146,
+      146
+    ],
+    "settings_selected_bg": [
+      173,
+      214,
+      255
+    ],
+    "settings_selected_fg": [
+      0,
+      0,
+      0
+    ]
+  },
+  "search": {
+    "match_bg": [
+      248,
+      201,
+      171
+    ],
+    "match_fg": [
+      0,
+      0,
+      0
+    ]
+  },
+  "diagnostic": {
+    "error_fg": [
+      229,
+      20,
+      0
+    ],
+    "error_bg": [
+      243,
+      243,
+      243
+    ],
+    "warning_fg": [
+      191,
+      136,
+      3
+    ],
+    "warning_bg": [
+      243,
+      243,
+      243
+    ],
+    "info_fg": [
+      97,
+      97,
+      97
+    ],
+    "info_bg": [
+      243,
+      243,
+      243
+    ],
+    "hint_fg": [
+      97,
+      97,
+      97
+    ],
+    "hint_bg": [
+      243,
+      243,
+      243
+    ]
+  },
+  "syntax": {
+    "keyword": [
+      0,
+      0,
+      255
+    ],
+    "string": [
+      163,
+      21,
+      21
+    ],
+    "comment": [
+      0,
+      128,
+      0
+    ],
+    "function": [
+      121,
+      94,
+      38
+    ],
+    "type": [
+      38,
+      127,
+      153
+    ],
+    "variable": [
+      0,
+      16,
+      128
+    ],
+    "variable_builtin": [
+      0,
+      0,
+      255
+    ],
+    "constant": [
+      9,
+      134,
+      88
+    ],
+    "operator": [
+      0,
+      0,
+      0
+    ],
+    "punctuation_bracket": [
+      128,
+      0,
+      0
+    ],
+    "punctuation_delimiter": [
+      128,
+      0,
+      0
+    ]
+  }
+}
